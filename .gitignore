@@ -1,0 +1,10 @@
+private/
+originals/
+.env
+*.bak
+*.pbix
+*.eapx
+*.mp4
+*.dtproj.user
+__pycache__/
+.DS_Store

@@ -1,0 +1,241 @@
+{
+  "source": "Package.dtsx; source-derived component and link inventory, not runnable SSIS package",
+  "flows": [
+    {
+      "components": [
+        {
+          "name": "DEST_CUSTOMER",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "LKP_AGE_GROUP",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_CUSTOMER_EDUCATION",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "SRC_CUSTOMER_TABLE",
+          "type": "Microsoft.OLEDBSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "LKP_CUSTOMER_EDUCATION",
+          "to": "LKP_AGE_GROUP"
+        },
+        {
+          "from": "LKP_AGE_GROUP",
+          "to": "DEST_CUSTOMER"
+        },
+        {
+          "from": "SRC_CUSTOMER_TABLE",
+          "to": "LKP_CUSTOMER_EDUCATION"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "name": "DEST_DATE",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "DRV_DATE",
+          "type": "Microsoft.DerivedColumn"
+        },
+        {
+          "name": "Sort_DATE",
+          "type": "Microsoft.Sort"
+        },
+        {
+          "name": "SRC_ORDERS_TABLE",
+          "type": "Microsoft.OLEDBSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "DRV_DATE",
+          "to": "Sort_DATE"
+        },
+        {
+          "from": "SRC_ORDERS_TABLE",
+          "to": "DRV_DATE"
+        },
+        {
+          "from": "Sort_DATE",
+          "to": "DEST_DATE"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "name": "DEST_PRODUCT",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "LKP_PRODUCT_CATEGORY",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_PRODUCT_SUBCATEGORY",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "SRC_PRODUCT_TABLE",
+          "type": "Microsoft.OLEDBSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "LKP_PRODUCT_SUBCATEGORY",
+          "to": "LKP_PRODUCT_CATEGORY"
+        },
+        {
+          "from": "LKP_PRODUCT_CATEGORY",
+          "to": "DEST_PRODUCT"
+        },
+        {
+          "from": "SRC_PRODUCT_TABLE",
+          "to": "LKP_PRODUCT_SUBCATEGORY"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "name": "DEST_SALE",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "DRV_SALE",
+          "type": "Microsoft.DerivedColumn"
+        },
+        {
+          "name": "LKP_CUSTOMER",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_CUSTOMER_ADDRESS",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_CUSTOMER_TABLE",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_DATE",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_ORDERS_TABLE",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_PRODUCT",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_SELLER",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "LKP_STATE",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "SRC_ORDER_ITEMS_TABLE",
+          "type": "Microsoft.OLEDBSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "DRV_SALE",
+          "to": "LKP_STATE"
+        },
+        {
+          "from": "LKP_DATE",
+          "to": "LKP_CUSTOMER"
+        },
+        {
+          "from": "LKP_CUSTOMER",
+          "to": "LKP_PRODUCT"
+        },
+        {
+          "from": "LKP_PRODUCT",
+          "to": "LKP_SELLER"
+        },
+        {
+          "from": "LKP_CUSTOMER_TABLE",
+          "to": "LKP_CUSTOMER_ADDRESS"
+        },
+        {
+          "from": "LKP_ORDERS_TABLE",
+          "to": "LKP_CUSTOMER_TABLE"
+        },
+        {
+          "from": "LKP_CUSTOMER_ADDRESS",
+          "to": "DRV_SALE"
+        },
+        {
+          "from": "LKP_STATE",
+          "to": "LKP_DATE"
+        },
+        {
+          "from": "LKP_SELLER",
+          "to": "DEST_SALE"
+        },
+        {
+          "from": "SRC_ORDER_ITEMS_TABLE",
+          "to": "LKP_ORDERS_TABLE"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "name": "DEST_SELLER",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "LKP_SELLER_LOCATION",
+          "type": "Microsoft.Lookup"
+        },
+        {
+          "name": "SRC_SELLERS_TABLE",
+          "type": "Microsoft.OLEDBSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "LKP_SELLER_LOCATION",
+          "to": "DEST_SELLER"
+        },
+        {
+          "from": "SRC_SELLERS_TABLE",
+          "to": "LKP_SELLER_LOCATION"
+        }
+      ]
+    },
+    {
+      "components": [
+        {
+          "name": "DEST_STATE",
+          "type": "Microsoft.OLEDBDestination"
+        },
+        {
+          "name": "SRC_STATE_CODE",
+          "type": "Microsoft.FlatFileSource"
+        }
+      ],
+      "paths": [
+        {
+          "from": "SRC_STATE_CODE",
+          "to": "DEST_STATE"
+        }
+      ]
+    }
+  ]
+}

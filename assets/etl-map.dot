@@ -1,0 +1,67 @@
+digraph G {
+graph [bgcolor="white", rankdir=LR, pad=0.25, nodesep=0.30, ranksep=0.42, fontname="DejaVu Sans", label="SSIS data flow architecture  |  6 pipelines · 28 components · 13 lookups", labelloc=t, fontsize=22];
+node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=10, margin="0.14,0.10", color="#B4C7D7", fillcolor="#F0F6FA"];
+edge [color="#7B91A2", arrowsize=0.65];
+subgraph cluster_0 { label="Customer"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"0_DEST_CUSTOMER" [label="Dest Customer",fillcolor="#DCE6F3"];
+"0_LKP_AGE_GROUP" [label="Lkp Age Group",fillcolor="#DBEDE8"];
+"0_LKP_CUSTOMER_EDUCATION" [label="Lkp Customer Education",fillcolor="#DBEDE8"];
+"0_SRC_CUSTOMER_TABLE" [label="Src Customer Table",fillcolor="#F4F6F8"];
+"0_LKP_CUSTOMER_EDUCATION" -> "0_LKP_AGE_GROUP";
+"0_LKP_AGE_GROUP" -> "0_DEST_CUSTOMER";
+"0_SRC_CUSTOMER_TABLE" -> "0_LKP_CUSTOMER_EDUCATION";
+}
+subgraph cluster_1 { label="Date"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"1_DEST_DATE" [label="Dest Date",fillcolor="#DCE6F3"];
+"1_DRV_DATE" [label="Drv Date",fillcolor="#F4F6F8"];
+"1_Sort_DATE" [label="Sort Date",fillcolor="#F4F6F8"];
+"1_SRC_ORDERS_TABLE" [label="Src Orders Table",fillcolor="#F4F6F8"];
+"1_DRV_DATE" -> "1_Sort_DATE";
+"1_SRC_ORDERS_TABLE" -> "1_DRV_DATE";
+"1_Sort_DATE" -> "1_DEST_DATE";
+}
+subgraph cluster_2 { label="Product"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"2_DEST_PRODUCT" [label="Dest Product",fillcolor="#DCE6F3"];
+"2_LKP_PRODUCT_CATEGORY" [label="Lkp Product Category",fillcolor="#DBEDE8"];
+"2_LKP_PRODUCT_SUBCATEGORY" [label="Lkp Product Subcategory",fillcolor="#DBEDE8"];
+"2_SRC_PRODUCT_TABLE" [label="Src Product Table",fillcolor="#F4F6F8"];
+"2_LKP_PRODUCT_SUBCATEGORY" -> "2_LKP_PRODUCT_CATEGORY";
+"2_LKP_PRODUCT_CATEGORY" -> "2_DEST_PRODUCT";
+"2_SRC_PRODUCT_TABLE" -> "2_LKP_PRODUCT_SUBCATEGORY";
+}
+subgraph cluster_3 { label="Sale"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"3_DEST_SALE" [label="Dest Sale",fillcolor="#DCE6F3"];
+"3_DRV_SALE" [label="Drv Sale",fillcolor="#F4F6F8"];
+"3_LKP_CUSTOMER" [label="Lkp Customer",fillcolor="#DBEDE8"];
+"3_LKP_CUSTOMER_ADDRESS" [label="Lkp Customer Address",fillcolor="#DBEDE8"];
+"3_LKP_CUSTOMER_TABLE" [label="Lkp Customer Table",fillcolor="#DBEDE8"];
+"3_LKP_DATE" [label="Lkp Date",fillcolor="#DBEDE8"];
+"3_LKP_ORDERS_TABLE" [label="Lkp Orders Table",fillcolor="#DBEDE8"];
+"3_LKP_PRODUCT" [label="Lkp Product",fillcolor="#DBEDE8"];
+"3_LKP_SELLER" [label="Lkp Seller",fillcolor="#DBEDE8"];
+"3_LKP_STATE" [label="Lkp State",fillcolor="#DBEDE8"];
+"3_SRC_ORDER_ITEMS_TABLE" [label="Src Order Items Table",fillcolor="#F4F6F8"];
+"3_DRV_SALE" -> "3_LKP_STATE";
+"3_LKP_DATE" -> "3_LKP_CUSTOMER";
+"3_LKP_CUSTOMER" -> "3_LKP_PRODUCT";
+"3_LKP_PRODUCT" -> "3_LKP_SELLER";
+"3_LKP_CUSTOMER_TABLE" -> "3_LKP_CUSTOMER_ADDRESS";
+"3_LKP_ORDERS_TABLE" -> "3_LKP_CUSTOMER_TABLE";
+"3_LKP_CUSTOMER_ADDRESS" -> "3_DRV_SALE";
+"3_LKP_STATE" -> "3_LKP_DATE";
+"3_LKP_SELLER" -> "3_DEST_SALE";
+"3_SRC_ORDER_ITEMS_TABLE" -> "3_LKP_ORDERS_TABLE";
+}
+subgraph cluster_4 { label="Seller"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"4_DEST_SELLER" [label="Dest Seller",fillcolor="#DCE6F3"];
+"4_LKP_SELLER_LOCATION" [label="Lkp Seller Location",fillcolor="#DBEDE8"];
+"4_SRC_SELLERS_TABLE" [label="Src Sellers Table",fillcolor="#F4F6F8"];
+"4_LKP_SELLER_LOCATION" -> "4_DEST_SELLER";
+"4_SRC_SELLERS_TABLE" -> "4_LKP_SELLER_LOCATION";
+}
+subgraph cluster_5 { label="State"; color="#CAD8E3"; style="rounded"; fontname="DejaVu Sans"; fontsize=13;
+"5_DEST_STATE" [label="Dest State",fillcolor="#DCE6F3"];
+"5_SRC_STATE_CODE" [label="Src State Code",fillcolor="#F4F6F8"];
+"5_SRC_STATE_CODE" -> "5_DEST_STATE";
+}
+}

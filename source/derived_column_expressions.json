@@ -1,0 +1,27 @@
+{
+  "provenance": "Extracted transformation expressions from original DTSX; connection and environment metadata omitted",
+  "components": [
+    {
+      "component": "DRV_DATE",
+      "expressions": [
+        "(DT_DBDATE)#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]}",
+        "(DT_I4)([YEAR](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]}) * 10000 + [MONTH](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]}) * 100 + [DAY](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]}))",
+        "(DT_I4)[DAY](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]})",
+        "(DT_I4)[MONTH](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]})",
+        "(DT_I4)[YEAR](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]})",
+        "(DT_I4)(([MONTH](#{Package\\date\\SRC_ORDERS_TABLE.Outputs[OLE DB Source Output].Columns[purchase_timestamp]}) - 1) / 3 + 1)"
+      ]
+    },
+    {
+      "component": "DRV_SALE",
+      "expressions": [
+        "(DT_I4)#{Package\\sale\\SRC_ORDER_ITEMS_TABLE.Outputs[OLE DB Source Output].Columns[item_quantity]}",
+        "(DT_R8)#{Package\\sale\\SRC_ORDER_ITEMS_TABLE.Outputs[OLE DB Source Output].Columns[sales_price]}",
+        "(DT_R8)#{Package\\sale\\SRC_ORDER_ITEMS_TABLE.Outputs[OLE DB Source Output].Columns[freight_price]}",
+        "(DT_DBDATE)#{Package\\sale\\LKP_ORDERS_TABLE.Outputs[Lookup Match Output].Columns[purchase_timestamp]}",
+        "(DT_R8)#{Package\\sale\\SRC_ORDER_ITEMS_TABLE.Outputs[OLE DB Source Output].Columns[line_total]}",
+        "(DT_STR,50,1252)#{Package\\sale\\LKP_CUSTOMER_ADDRESS.Outputs[Lookup Match Output].Columns[state]}"
+      ]
+    }
+  ]
+}
